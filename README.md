@@ -1,28 +1,38 @@
-# Spear Dash Timer (Fabric, Minecraft Java 1.21.11)
+name: build
+on: [push, workflow_dispatch]
 
-Client-side mod. After a successful spear Lunge dash it shows a small cue under your crosshair:
-
-| Time after the dash | Shown |
-|---|---|
-| 0 - 225 ms | nothing |
-| 225 - 250 ms | **Hold** (yellow) |
-| 250 - 300 ms | **Now** (green) |
-| 300 ms | disappears |
-
-A new dash restarts the timer. Text colors, outline colors, size and position are editable in-game
-(Mod Menu -> Spear Dash Timer -> settings).
-
-## Needs (put these in your mods folder)
-- Fabric Loader + Fabric API
-- Cloth Config API (Fabric, 1.21.11)
-- Mod Menu (to open the settings screen)
-
-## Build with GitHub (no install needed)
-1. Make a free GitHub account and a new empty repository.
-2. Upload ALL files from this folder (including the hidden `.github` folder and the `gradle` folder).
-3. Open the repository's **Actions** tab -> the "build" run -> wait for the green check.
-4. Scroll to **Artifacts**, download `spear-dash-timer-jar`, unzip it. The jar inside is the mod.
-
-## Build on your own PC
-Install Java 21 or newer, open a terminal in this folder and run `./gradlew build`
-(Windows: `gradlew.bat build`). The jar appears in `build/libs/`.
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: put files into the right folders
+        run: |
+          mv_if() { if [ -f "$1" ]; then mkdir -p "$2"; mv "$1" "$2/"; fi; }
+          mv_if gradle-wrapper.jar gradle/wrapper
+          mv_if gradle-wrapper.properties gradle/wrapper
+          mv_if DashTimer.java src/client/java/com/spearcue
+          mv_if ModMenuIntegration.java src/client/java/com/spearcue
+          mv_if SpearDashTimerClient.java src/client/java/com/spearcue
+          mv_if SpearDashTimerConfig.java src/client/java/com/spearcue
+          mv_if MinecraftMixin.java src/client/java/com/spearcue/mixin
+          mv_if en_us.json src/client/resources/assets/spear_dash_timer/lang
+          mv_if spear_dash_timer.client.mixins.json src/client/resources
+          mv_if fabric.mod.json src/main/resources
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: spear-dash-timer-jar
+          path: build/libs/*.jar
