@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "spear_dash_timer",
+	"version": "${version}",
+	"name": "Spear Dash Timer",
+	"description": "Shows a small \"Hold\" / \"Now\" cue under your crosshair after a successful spear Lunge dash, so you can time your next one.",
+	"authors": [
+		"You"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.spearcue.SpearDashTimerClient"
+		],
+		"modmenu": [
+			"com.spearcue.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "spear_dash_timer.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cloth-config": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

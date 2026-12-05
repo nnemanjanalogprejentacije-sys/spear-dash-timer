@@ -1,0 +1,17 @@
+{
+	"text.autoconfig.spear_dash_timer.title": "Spear Dash Timer",
+	"text.autoconfig.spear_dash_timer.category.default": "Settings",
+
+	"text.autoconfig.spear_dash_timer.option.enabled": "Enabled",
+	"text.autoconfig.spear_dash_timer.option.requireChargedAttack": "Require full attack charge",
+	"text.autoconfig.spear_dash_timer.option.requireChargedAttack.@Tooltip": "Only start the timer if your attack bar was 100% charged when you clicked. Leave this off if the timer misses dashes done with the hotbar-swap trick.",
+
+	"text.autoconfig.spear_dash_timer.option.textScalePercent": "Text size (%)",
+	"text.autoconfig.spear_dash_timer.option.offsetX": "Position X (0 = centered)",
+	"text.autoconfig.spear_dash_timer.option.offsetY": "Position Y (pixels below crosshair)",
+
+	"text.autoconfig.spear_dash_timer.option.holdTextColor": "\"Hold\" text color",
+	"text.autoconfig.spear_dash_timer.option.holdOutlineColor": "\"Hold\" outline color",
+	"text.autoconfig.spear_dash_timer.option.nowTextColor": "\"Now\" text color",
+	"text.autoconfig.spear_dash_timer.option.nowOutlineColor": "\"Now\" outline color"
+}
